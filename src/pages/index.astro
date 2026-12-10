@@ -22,13 +22,24 @@ const repos = [
 ];
 const GITHUB = 'https://github.com/Notflay';
 
-// Certificación verificable en Credly.
-const CERT = {
-  nombre: 'SAP Certified – Integration Developer',
-  emisor: 'SAP',
-  url: 'https://www.credly.com/badges/4a93431f-5c94-4a97-8f96-f1026ffdf4e6',
-  insignia: 'https://images.credly.com/images/a4b6c832-f3f3-46ce-88de-9405aa0fa389/linkedin_thumb_blob',
-};
+// Certificaciones verificables en Credly.
+const CERTS = [
+  {
+    nombre: 'SAP Certified – Integration Developer',
+    emisor: 'SAP',
+    url: 'https://www.credly.com/badges/4a93431f-5c94-4a97-8f96-f1026ffdf4e6',
+    insignia: 'https://images.credly.com/images/a4b6c832-f3f3-46ce-88de-9405aa0fa389/linkedin_thumb_blob',
+    texto: 'Valida los conocimientos fundamentales del perfil de desarrollador de integraciones SAP.',
+  },
+  {
+    nombre: 'SAP Certified – Joule Studio Developer',
+    emisor: 'SAP',
+    url: 'https://www.credly.com/badges/9c95f98d-9d4a-45eb-93ae-93c4639d0b4d/public_url',
+    insignia: 'https://images.credly.com/images/b201a1ef-a02b-4d14-88ce-dd22ab8996ed/linkedin_thumb_blob',
+    texto: 'Valida los conocimientos fundamentales del perfil de desarrollador de Joule Studio, la herramienta de SAP para crear agentes y habilidades de IA.',
+  },
+];
+const CREDLY_PERFIL = 'https://www.credly.com/users/sebastian-poma.9d58aa25';
 ---
 <Base
   title="Sebastián Poma | Integrador SAP: Business One, SuccessFactors y CPI"
@@ -83,7 +94,7 @@ const CERT = {
         <li><strong>+2 años</strong><span>integrando sistemas SAP</span></li>
         <li><strong>+10,000</strong><span>registros por carga batch</span></li>
         <li><strong>{proyectos.length} casos</strong><span>documentados con detalle técnico</span></li>
-        <li><a class="kpi-link" href={CERT.url} rel="noopener"><strong>SAP Certified</strong><span>Integration Developer ↗</span></a></li>
+        <li><a class="kpi-link" href={CREDLY_PERFIL} rel="noopener"><strong>{CERTS.length}× SAP Certified</strong><span>Integration · Joule Studio ↗</span></a></li>
       </ul>
     </div>
   </section>
@@ -195,23 +206,27 @@ const CERT = {
             Lo que me diferencia es que conecto lo técnico con lo funcional: entiendo el proceso del
             negocio antes de construir la solución, y me enfoco en automatizar y optimizar.
           </p>
-          <a class="cert" href={CERT.url} rel="noopener">
-            <img
-              class="cert-badge"
-              src={CERT.insignia}
-              alt={`Insignia ${CERT.nombre}`}
-              width="88"
-              height="88"
-              loading="lazy"
-              onerror="this.remove()"
-            />
-            <span class="cert-body">
-              <span class="cert-kicker">Certificación oficial · {CERT.emisor}</span>
-              <strong class="cert-name">{CERT.nombre}</strong>
-              <span class="cert-text">Valida los conocimientos fundamentales del perfil de desarrollador de integraciones SAP.</span>
-              <span class="cert-link">Verificar en Credly ↗</span>
-            </span>
-          </a>
+          <div class="certs">
+            {CERTS.map((c) => (
+              <a class="cert" href={c.url} rel="noopener">
+                <img
+                  class="cert-badge"
+                  src={c.insignia}
+                  alt={`Insignia ${c.nombre}`}
+                  width="88"
+                  height="88"
+                  loading="lazy"
+                  onerror="this.remove()"
+                />
+                <span class="cert-body">
+                  <span class="cert-kicker">Certificación oficial · {c.emisor}</span>
+                  <strong class="cert-name">{c.nombre}</strong>
+                  <span class="cert-text">{c.texto}</span>
+                  <span class="cert-link">Verificar en Credly ↗</span>
+                </span>
+              </a>
+            ))}
+          </div>
         </div>
       </div>
     </div>

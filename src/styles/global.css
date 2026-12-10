@@ -196,7 +196,8 @@ p { margin: 0 0 16px; max-width: 68ch; }
 :root[data-theme="dark"] .about-photo { box-shadow: 0 0 0 1px var(--line), 0 8px 24px rgba(0, 0, 0, 0.45); filter: brightness(0.94); }
 
 /* Certificación */
-.cert { display: flex; gap: 18px; align-items: center; margin-top: 24px; padding: 18px; max-width: 560px; border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 10px; background: var(--surface); text-decoration: none; color: var(--ink); }
+.certs { display: flex; flex-direction: column; gap: 12px; margin-top: 24px; }
+.cert { display: flex; gap: 18px; align-items: center; padding: 18px; max-width: 560px; border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 10px; background: var(--surface); text-decoration: none; color: var(--ink); }
 .cert:hover { border-color: var(--accent); }
 .cert-badge { width: 88px; height: 88px; flex: none; object-fit: contain; }
 .cert-body { display: flex; flex-direction: column; gap: 2px; }
